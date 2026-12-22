@@ -117,3 +117,13 @@ When this is bullet proof, I would like to make a pull request at Minimal Mistak
 Automatic forward based on browser language?
 
 localize locale in footer 
+
+
+site.data.ui-text[lang] also supports locale with - (not _ ) but they all map to the same
+
+
+
+check all ui-text
+
+
+double check cahed include or not and which values to pass

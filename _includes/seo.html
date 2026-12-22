@@ -1,7 +1,9 @@
-{%- assign lang = page.lang | default: site.active_lang | default: site.default_lang | default: site.locale | replace: "_", "-" | default: "en" -%}
+{%- assign mmpg_lang = page.lang | default: site.active_lang | default: site.default_lang | default: site.locale | replace: "_", "-" | default: "en" -%}
+{%- assign mmpg_locale = site.data.locales[mmpg_lang | replace: "-", "_"] | default: "en_US" -%}
+{%- assign mm_locale = mm_locale | replace: "_", "-" -%}
 <!-- begin _includes/seo.html -->
 {%- assign title_separator = site.title_separator | default: '-' -%}
-{%- assign site_title = site.data.i18n.title[lang] | default: site.title -%}
+{%- assign site_title = site.data.i18n.title[mmpg_lang] | default: site.title -%}
 {%- assign page_title = page.title | default: site_title | replace: '|', '&#124;' -%}
 {%- if page_title contains site_title -%}
   {%- assign seo_title = page_title | replace: '|', '&#124;' -%}
@@ -13,8 +15,8 @@
 {%- assign seo_title  = seo_title  | markdownify | strip_html | strip_newlines | escape_once -%}
 
 {%- assign base_url = page.canonical_url | default: page.url | replace: "/index.html", "/" -%}
-{%- if lang != site.default_lang -%}
-  {%- assign canonical_url = base_url | prepend: "/" | prepend: lang | absolute_url -%}
+{%- if mmpg_lang != site.default_lang -%}
+  {%- assign canonical_url = base_url | prepend: "/" | prepend: mmpg_lang | absolute_url -%}
 {%- else -%}
   {%- assign canonical_url = base_url | absolute_url -%}
 {%- endif -%}
@@ -42,7 +44,7 @@
   {%- assign og_type = "website" -%}
 {%- endif -%}
 
-<title>{{ seo_title }}{% if paginator %}{% unless paginator.page == 1 %} {{ title_separator }} {{ site.data.ui-text[site.locale].page | default: "Page" }} {{ paginator.page }}{% endunless %}{% endif %}</title>
+<title>{{ seo_title }}{% if paginator %}{% unless paginator.page == 1 %} {{ title_separator }} {{ site.data.ui-text[mm_locale].page | default: "Page" }} {{ paginator.page }}{% endunless %}{% endif %}</title>
 <meta name="description" content="{{ seo_description }}">
 
 {% if author.name %}
@@ -56,7 +58,7 @@
 {%- if site.languages and site.languages != empty -%}
   {%- for code in site.languages -%}
     {%- assign locale = site.data.locales[code | replace: "-", "_"] | default: "en_US" -%}
-    {%- if code == lang %}
+    {%- if code == mmpg_lang %}
       <meta property="og:locale" content="{{ locale }}">
     {% else %}
       <meta property="og:locale:alternate" content="{{ locale }}">

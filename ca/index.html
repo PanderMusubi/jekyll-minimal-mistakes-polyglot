@@ -4,12 +4,17 @@ title: "Benvingut"
 lang: ca
 permalink: /
 ---
+{%- assign mmpg_lang = page.lang | default: site.active_lang | default: site.default_lang | default: site.locale | replace: "_", "-" | default: "en" -%}
 
 <h1>Benvingut al meu lloc</h1>
 <p>Aquesta és la pàgina principal en català.</p>
-<p><a href="{{ '/ca/about/' | relative_url }}">Sobre</a></p>
+{%- assign about_url = "/" | append: mmpg_lang | append: "/about/" -%}
+<p><a href="{{ about_url | relative_url }}">Sobre</a></p>
 
+{%- if mmpg_lang == "ca" -%}
+  {%- assign mmpg_lang = "es" -%}
+{%- endif -%}
 {% for post in site.posts limit:5 %}
   <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-  <p>{{ post.date | date: "%B %d, %Y" }}</p>
+  <p>{{ post.date | localize: "%B %d, %Y", mmpg_lang }}</p>
 {% endfor %}
