@@ -1,6 +1,5 @@
 main:
   - title: "Startseite"
-    url: "/de/"
+    url: /de/
   - title: "Über uns"
-    url: "/de/about/"
-
+    url: /de/about/

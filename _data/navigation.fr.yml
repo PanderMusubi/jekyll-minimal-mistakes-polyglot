@@ -1,0 +1,5 @@
+main:
+  - title: "Accueil"
+    url: /fr/
+  - title: "À propos"
+    url: /fr/about/

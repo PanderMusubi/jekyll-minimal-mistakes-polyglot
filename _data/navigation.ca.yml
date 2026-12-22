@@ -1,6 +1,5 @@
 main:
   - title: "Pàgina d'inici"
-    url: "/ca/"
+    url: /ca/
   - title: "Quant a"
-    url: "/ca/about/"
-
+    url: /ca/about/

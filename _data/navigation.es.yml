@@ -1,6 +1,5 @@
 main:
   - title: "Página principal"
-    url: "/es/"
+    url: /es/
   - title: "Acerca de"
-    url: "/es/about/"
-
+    url: /es/about/

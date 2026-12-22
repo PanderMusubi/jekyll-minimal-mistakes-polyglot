@@ -6,9 +6,12 @@ cs: cs_CZ
 cy: cy_GB
 da: da_DK
 de: de_DE
+de_CH: de_CH
 el: el_GR
 en: en_US
+en_GB: en_GB
 es: es_ES
+es_MX: es_MX
 et: et_EE
 fi: fi_FI
 fo: fo_FO
@@ -21,6 +24,7 @@ hy: hy_AM
 is: is_IS
 it: it_IT
 ja: ja_JP
+ko: ko_KR
 lb: lb_LU
 lt: lt_LT
 lv: lv_LV
@@ -30,6 +34,7 @@ nl: nl_NL
 no: no_NO
 pl: pl_PL
 pt: pt_PT
+pt_BR: pt_BR
 ro: ro_RO
 sk: sk_SK
 sl: sl_SI

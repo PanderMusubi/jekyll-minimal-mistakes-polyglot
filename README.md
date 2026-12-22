@@ -6,7 +6,7 @@ Minimal example for a [Jekyll](https://jekyllrb.com/) to get [Minimal Mistakes](
 
 Install needed software with `./install.sh`.
 
-Generate the website with `./generate.sh` that will write to `_site`.
+Generate the website with `./build.sh` that will write to `_site`.
 
 Start a local instance with `./serve.sh` and go to http://127.0.0.1:4000/ to view it.
 
@@ -14,13 +14,23 @@ Start a local instance with `./serve.sh` and go to http://127.0.0.1:4000/ to vie
 
 Please, review this minimal example as I would like to make a PR for the Minimal Mistakes theme to support Polyglot plugin out of the box.
 
+### Dependencies
+
+The HTML files depend in this order:
+1. `_includes/archive.html` & `_includes/archive-taxonomy.html` & `_includes/search.html` & `_includes/single.html` & `_includes/splash.html`
+   1. `_layouts/default.html`
+      1. `_includes/head.html`
+         1. `_includes/seo.html`
+      2. `_includes/masthead.html`
+      3. `_includes/footer.html`
+   2. `_includes/page__hero.html`
+
 ### Normal files
 
 Normal files in this example are:
-- `_config.yml`
-  - all git files need to be excluded to prevent error with polyglot
+- `_config.yml` (all git files need to be excluded to prevent error with polyglot)
 - `Gemfile`
-- `Gemfile.lock`
+- `Gemfile.lock` (this file is generated)
 - `index.html`
 - `about.md `
 - `_data/navigation.yml`
@@ -43,16 +53,19 @@ Pages are localized in two ways in order to test both ways. These are:
 
 All pages, including `index.html` and `about.md` have `lang` and `permalink` in their header. For pages in the default language, you can omit setting a value for `lang`. But if you decide to change the default language, omitting this can become a problem. Note that the `permalink` does not contain a language code. Also all the localized index files have a translation of the (site) description.
 
+Note that on purpose some languages (`es`, `fr`, `it`) are omitted to see how the fallback mechanism works.
+
 ### Localized posts
 
 Posts are stored as:
 - `_posts/2025-11-06-test.md`
-- `_posts/es/2025-11-06-test.md`
 - `_posts/ca/2025-11-06-test.md`
 - `_posts/de/2025-11-06-test.md`
 - `_posts/nl/2025-11-06-test.md`
 
 Mixing with `_posts/2025-11-06-test.de.md` and `_posts/2025-11-06-test.nl.md` (similar with the pages) did not work. Polyglot also advises not to mix this for posts. It might work by adding `permalink`, but makes only more mess. So fine to use only this approach.
+
+Note that on purpose some languages (`es`, `fr`, `it`) are omitted to see how the fallback mechanism works.
 
 ### Localized menu
 
@@ -60,9 +73,16 @@ The menu is localized in:
 - `_data/navigation.es.yml`
 - `_data/navigation.ca.yml`
 - `_data/navigation.de.yml`
+- `_data/navigation.fr.yml`
+- `_data/navigation.it.yml`
 - `_data/navigation.nl.yml`
 
 Note that these cannot be stored in directories.
+
+### Localized descriptions:
+
+The site descriptions and more are localized in:
+- `_data/i18n.yml`
 
 ### Additions
 
@@ -72,15 +92,19 @@ Up to here, only default functionality was used. However, you will not get a pro
    2. `{% include_cached masthead.html` caches per language
    3. `{% include footer.html` is no longer cached (caching on language does not work if switching languages has to result in the same page in another language) (caching is possible with canonical_url perhaps, but I that needs needs discussion if we want that and if it is beneficial.)
 2. `_data/locales.yml`
-   1. contains mappings from language to locale such as `en: en_US` which are needed for `og:locale`
+   1. contains mappings from language code to locale such as `en: en_US` which are needed for `og:locale`
    2. there are no duplicates, but the user can provide a file to override these if for example `en: en_GB` is needed
-3. `_includes/seo.html`
+   3. already `pt_BR: pt_BR`, `en_GB: en_GB`, etc. are supported, note that they need explicit definitions as otherwise the default is used
+   4. if a language code contains a `-` it will be used as `_`
+3. `_data/i18n.yml` localization of description and more
+4. `_includes/seo.html`
    1. `canonical_url` supports localization
-   2. `property="og:locale` gets proper locale
-   3. `property="og:locale:alternate` is added
-3. `_includes/masthead.html` and `_data/locales.yml`
+   2. `property="og:locale` gets proper locale with aid of `_data/locales.yml`
+   3. `property="og:locale:alternate` is added with aid of `_data/locales.yml`
+   4. description TODO
+5. `_includes/masthead.html` and `_data/locales.yml`
    1. links in `masthead__menu-item` use the translated title and url
-4. `_includes/footer.html`
+6. `_includes/footer.html`
    1. `page__footer` is followed by a `float: right` which contains language switcher
    2. this is only shown when two or more languages are available
 
@@ -90,4 +114,6 @@ When this is bullet proof, I would like to make a pull request at Minimal Mistak
 
 ## TODO
 
-Implement in _config.yml translated descriptions, instead of adding in each file.
+Automatic forward based on browser language?
+
+localize locale in footer 

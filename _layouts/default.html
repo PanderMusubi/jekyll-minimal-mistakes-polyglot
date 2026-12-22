@@ -1,10 +1,11 @@
 ---
 ---
 
+
 <!doctype html>
 {% include copyright.html %}
 {%- assign lang = page.lang | default: site.active_lang | default: site.default_lang | default: site.locale | replace: "_", "-" | default: "en" -%}
-<html lang="{{ lang }}" class="no-js">
+<html lang="{{ lang }}" class="no-js" dir="{{ page.direction | default: layout.direction | default: site.direction | default: 'ltr' }}">
   <head>
     {% include head.html %}
     {% include head/custom.html %}

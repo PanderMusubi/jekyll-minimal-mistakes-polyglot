@@ -1,6 +1,5 @@
 main:
   - title: "Homepage"
-    url: "/"
+    url: /
   - title: "About"
-    url: "/about/"
-
+    url: /about/

@@ -1,6 +1,5 @@
 main:
   - title: "Homepagina"
-    url: "/nl/"
+    url: /nl/
   - title: "Over"
-    url: "/nl/about/"
-
+    url: /nl/about/
