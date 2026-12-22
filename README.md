@@ -117,14 +117,3 @@ When this is bullet proof, I would like to make a pull request at Minimal Mistak
 Automatic forward based on browser language?
 
 localize locale in footer 
-
-for index files
-
-    {%- assign lang = page.lang | default: site.active_lang | default: site.default_lang | default: site.locale | replace: "_", "-" | default: "en" -%}
-    {%- assign locale = site.data.locales[lang] | default: "en_US" -%}
-    
-and
-
-      <p>{{ post.date | localize: "%B %d, %Y", local }}</p>
-
-but crashed the serve.sh

@@ -4,12 +4,14 @@ title: "Welkom"
 lang: nl
 permalink: /
 ---
+{%- assign lang = page.lang | default: site.active_lang | default: site.default_lang | default: site.locale | replace: "_", "-" | default: "en" -%}
 
 <h1>Welkom op mijn website</h1>
 <p>Dit is de hoofdpagina in het Nederlands.</p>
-<p><a href="{{ '/nl/about/' | relative_url }}">Over</a></p>
+{%- assign about_url = "/" | append: lang | append: "/about/" -%}
+<p><a href="{{ about_url | relative_url }}">Over</a></p>
 
 {% for post in site.posts limit:5 %}
   <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-  <p>{{ post.date | date: "%B %d, %Y" }}</p>
+  <p>{{ post.date | localize: "%B %d, %Y", lang }}</p>
 {% endfor %}

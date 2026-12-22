@@ -4,6 +4,7 @@ title: "Welcome"
 lang: en
 permalink: /
 ---
+{%- assign lang = page.lang | default: site.active_lang | default: site.default_lang | default: site.locale | replace: "_", "-" | default: "en" -%}
 
 <h1>Welcome to my site</h1>
 <p>This is the English homepage.</p>
@@ -11,5 +12,5 @@ permalink: /
 
 {% for post in site.posts limit:5 %}
   <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-  <p>{{ post.date | date: "%B %d, %Y" }}</p>
+  <p>{{ post.date | localize: "%B %d, %Y", lang }}</p>
 {% endfor %}
