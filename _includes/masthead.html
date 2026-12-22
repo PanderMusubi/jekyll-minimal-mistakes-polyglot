@@ -6,14 +6,13 @@
     <div class="masthead__menu">
       <nav id="site-nav" class="greedy-nav" aria-label="Primary navigation">
         {% unless logo_path == empty %}
-          <a class="site-logo" href="{{ '/' | relative_url }}"><img src="{{ logo_path | relative_url }}" alt="{{ site.masthead_title | default: site.title }}"></a>
+          <a class="site-logo" href="{{ '/' | relative_url }}"><img src="{{ logo_path | relative_url }}" alt="{{ site.masthead_title | default: site_title }}"></a>
         {% endunless %}
         <a class="site-title" href="{{ '/' | relative_url }}">
-          {{ site.masthead_title | default: site.title | escape_once | strip }}
+          {{ site.masthead_title | default: site_title | escape_once | strip }}
           {% if site.subtitle %}<span class="site-subtitle">{{ site.subtitle | escape_once | strip }}</span>{% endif %}
         </a>
         <ul class="visible-links">
-          {%- assign lang = page.lang | default: site.active_lang | default: site.default_lang | default: site.locale | replace: "_", "-" | default: "en" -%}
           {%- assign nav_data_key = "navigation" | append: lang -%}
           {%- if site.data[nav_data_key] -%}
             {%- assign nav_data = site.data[nav_data_key] -%}

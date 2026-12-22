@@ -53,19 +53,19 @@ Pages are localized in two ways in order to test both ways. These are:
 
 All pages, including `index.html` and `about.md` have `lang` and `permalink` in their header. For pages in the default language, you can omit setting a value for `lang`. But if you decide to change the default language, omitting this can become a problem. Note that the `permalink` does not contain a language code. Also all the localized index files have a translation of the (site) description.
 
-Note that on purpose some languages (`es`, `fr`, `it`) are omitted to see how the fallback mechanism works.
+Note that on purpose some languages are omitted to see how the fallback mechanism works.
 
 ### Localized posts
 
 Posts are stored as:
-- `_posts/2025-11-06-test.md`
-- `_posts/ca/2025-11-06-test.md`
-- `_posts/de/2025-11-06-test.md`
-- `_posts/nl/2025-11-06-test.md`
+- `_posts/2026-10-06-test.md`
+- `_posts/ca/2026-10-06-test.md`
+- `_posts/de/2026-10-06-test.md`
+- `_posts/nl/2026-10-06-test.md`
 
-Mixing with `_posts/2025-11-06-test.de.md` and `_posts/2025-11-06-test.nl.md` (similar with the pages) did not work. Polyglot also advises not to mix this for posts. It might work by adding `permalink`, but makes only more mess. So fine to use only this approach.
+Mixing with `_posts/2026-10-06-test.de.md` and `_posts/2026-10-06-test.nl.md` (similar with the pages) did not work. Polyglot also advises not to mix this for posts. It might work by adding `permalink`, but makes only more mess. So fine to use only this approach.
 
-Note that on purpose some languages (`es`, `fr`, `it`) are omitted to see how the fallback mechanism works.
+Note that on purpose some languages are omitted to see how the fallback mechanism works.
 
 ### Localized menu
 
@@ -117,3 +117,14 @@ When this is bullet proof, I would like to make a pull request at Minimal Mistak
 Automatic forward based on browser language?
 
 localize locale in footer 
+
+for index files
+
+    {%- assign lang = page.lang | default: site.active_lang | default: site.default_lang | default: site.locale | replace: "_", "-" | default: "en" -%}
+    {%- assign locale = site.data.locales[lang] | default: "en_US" -%}
+    
+and
+
+      <p>{{ post.date | localize: "%B %d, %Y", local }}</p>
+
+but crashed the serve.sh

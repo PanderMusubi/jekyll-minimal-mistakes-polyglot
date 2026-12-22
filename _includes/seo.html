@@ -1,17 +1,17 @@
+{%- assign lang = page.lang | default: site.active_lang | default: site.default_lang | default: site.locale | replace: "_", "-" | default: "en" -%}
 <!-- begin _includes/seo.html -->
 {%- assign title_separator = site.title_separator | default: '-' -%}
-
-{%- assign page_title = page.title | default: site.title | replace: '|', '&#124;' -%}
-{%- if page_title contains site.title -%}
+{%- assign site_title = site.data.i18n.title[lang] | default: site.title -%}
+{%- assign page_title = page.title | default: site_title | replace: '|', '&#124;' -%}
+{%- if page_title contains site_title -%}
   {%- assign seo_title = page_title | replace: '|', '&#124;' -%}
 {%- else -%}
-  {%- assign seo_title = page_title | append: " " | append: title_separator | append: " " | append: site.title | replace: '|', '&#124;' -%}
+  {%- assign seo_title = page_title | append: " " | append: title_separator | append: " " | append: site_title | replace: '|', '&#124;' -%}
 {%- endif -%}
 
 {%- assign page_title = page_title | markdownify | strip_html | strip_newlines | escape_once -%}
 {%- assign seo_title  = seo_title  | markdownify | strip_html | strip_newlines | escape_once -%}
 
-{%- assign lang = page.lang | default: site.active_lang | default: site.default_lang | default: site.locale | replace: "_", "-" | default: "en" -%}
 {%- assign base_url = page.canonical_url | default: page.url | replace: "/index.html", "/" -%}
 {%- if lang != site.default_lang -%}
   {%- assign canonical_url = base_url | prepend: "/" | prepend: lang | absolute_url -%}
@@ -65,7 +65,7 @@
 {%- else %}
   <meta property="og:locale" content="{{ site.locale | replace: "-", "_" | default: "en_US" }}">
 {% endif -%}
-<meta property="og:site_name" content="{{ site.title | escape_once | strip }}">
+<meta property="og:site_name" content="{{ site_title | escape_once | strip }}">
 <meta property="og:title" content="{{ page_title }}">
 <meta property="og:url" content="{{ canonical_url }}">
 
