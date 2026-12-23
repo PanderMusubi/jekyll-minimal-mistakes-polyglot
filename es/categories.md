@@ -1,0 +1,6 @@
+---
+layout: categories
+title: CategorÃ­as
+permalink: /categories/
+---
+

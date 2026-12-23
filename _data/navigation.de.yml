@@ -3,3 +3,9 @@ main:
     url: /de/
   - title: "Über uns"
     url: /de/about/
+  - title: "Kontact"
+    url: /de/contact/
+  - title: "Kategorien"
+    url: /categories/
+  - title: "Tags"
+    url: /tags/

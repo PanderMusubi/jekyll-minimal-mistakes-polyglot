@@ -1,0 +1,21 @@
+---
+layout: splash
+title: "ようこそ"
+lang: ja
+permalink: /
+---
+{%- assign mmpg_lang = page.lang | default: site.active_lang | default: site.default_lang | default: site.locale | replace: "_", "-" | default: "en" -%}
+
+<h1>私のサイトへようこそ</h1>
+<p>これは英語版のホームページです。<a href="/categories/">カテゴリ</a>や<a href="/tags/">ラベル</a>別に参照することもできます。</p>
+{%- assign about_url = "/" | append: mmpg_lang | append: "/about/" -%}
+<p><a href="{{ about_url | relative_url }}">このサイトについて</a></p>
+
+{% assign matching_posts = site.posts | where_exp: "post", "post.lang == mmpg_lang" %}
+{%- if mmpg_lang == "ja" -%}
+  {%- assign mmpg_lang = "en" -%}
+{%- endif -%}
+{% for post in matching_posts limit:3 %}
+  <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+  <p>{{ post.date | localize: "%B %d, %Y", mmpg_lang }}</p>
+{% endfor %}

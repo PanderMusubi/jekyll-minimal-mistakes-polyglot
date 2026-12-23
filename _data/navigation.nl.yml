@@ -3,3 +3,9 @@ main:
     url: /nl/
   - title: "Over"
     url: /nl/about/
+  - title: "Contact"
+    url: /nl/contact/
+  - title: "Categorieën"
+    url: /categories/
+  - title: "Labels"
+    url: /tags/

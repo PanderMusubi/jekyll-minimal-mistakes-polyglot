@@ -1,5 +1,11 @@
 main:
-  - title: "Pàgina d'inici"
+  - title: "PÃ gina d'inici"
     url: /ca/
   - title: "Quant a"
     url: /ca/about/
+  - title: "Contacte"
+    url: /ca/contact/
+  - title: "Categories"
+    url: /ca/categories/
+  - title: "Etiquetes"
+    url: /ca/tags/

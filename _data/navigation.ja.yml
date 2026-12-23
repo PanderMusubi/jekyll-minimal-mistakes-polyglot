@@ -1,0 +1,11 @@
+main:
+  - title: "ホーム"
+    url: /ja/
+  - title: "このサイトについて"
+    url: /ja/about/
+  - title: "お問い合わせ"
+    url: /ja/contact/
+  - title: ""
+    url: /categories/
+  - title: ""
+    url: /tags/

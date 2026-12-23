@@ -3,3 +3,9 @@ main:
     url: /
   - title: "About"
     url: /about/
+  - title: "Contact"
+    url: /contact/
+  - title: "Categories"
+    url: /categories/
+  - title: "Labels"
+    url: /tags/

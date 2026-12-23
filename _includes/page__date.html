@@ -1,14 +1,17 @@
 {%- assign mmpg_lang = page.lang | default: site.active_lang | default: site.default_lang | default: site.locale | replace: "_", "-" | default: "en" -%}
 {%- assign mmpg_lang_key = mmpg_lang | replace: "-", "_" -%}
 {%- assign mmpg_locale = site.data.locales[mmpg_lang_key] | default: "en_US" -%}
-{%- assign mm_locale = mmpg_locale | replace: "_", "-" -%}
+{%- assign locale = mmpg_locale | replace: "_", "-" -%}
 {%- if mmpg_lang == "ca" -%}
   {%- assign mmpg_lang = "es" -%}
+{%- endif -%}
+{%- if mmpg_lang == "ja" -%}
+  {%- assign mmpg_lang = "en" -%}
 {%- endif -%}
 
 {% assign date_format = page.date_format | default: site.date_format | default: "%B %-d, %Y" %}
 {% if page.last_modified_at %}
-  <p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> {{ site.data.ui-text[mm_locale].date_label | default: "Updated:" }}</strong> <time class="dt-updated" datetime="{{ page.last_modified_at | date: "%Y-%m-%d" }}">{{ page.last_modified_at | date: date_format | localize: "%B %d, %Y", mmpg_lang }}</time></p>
+  <p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> {{ site.data.ui-text[locale].date_label | default: "Updated:" }}</strong> <time class="dt-updated" datetime="{{ page.last_modified_at | date: "%Y-%m-%d" }}">{{ page.last_modified_at | date: date_format | localize: "%B %d, %Y", mmpg_lang }}</time></p>
 {% elsif page.date %}
-  <p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> {{ site.data.ui-text[mm_locale].date_label | default: "Updated:" }}</strong> <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: date_format | localize: "%B %d, %Y", mmpg_lang }}</time></p>
+  <p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> {{ site.data.ui-text[locale].date_label | default: "Updated:" }}</strong> <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: date_format | localize: "%B %d, %Y", mmpg_lang }}</time></p>
 {% endif %}

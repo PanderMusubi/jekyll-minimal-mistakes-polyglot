@@ -7,14 +7,15 @@ permalink: /
 {%- assign mmpg_lang = page.lang | default: site.active_lang | default: site.default_lang | default: site.locale | replace: "_", "-" | default: "en" -%}
 
 <h1>Welkom op mijn website</h1>
-<p>Dit is de hoofdpagina in het Nederlands.</p>
+<p>Dit is de hoofdpagina in het Nederlands. Je kan ook browsen op <a href="/categories/">categorieën</a> en <a href="/tags/">labels</a>.</p>
 {%- assign about_url = "/" | append: mmpg_lang | append: "/about/" -%}
 <p><a href="{{ about_url | relative_url }}">Over</a></p>
 
+{% assign matching_posts = site.posts | where_exp: "post", "post.lang == mmpg_lang" %}
 {%- if mmpg_lang == "ca" -%}
   {%- assign mmpg_lang = "es" -%}
 {%- endif -%}
-{% for post in site.posts limit:5 %}
+{% for post in matching_posts limit:3 %}
   <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
   <p>{{ post.date | localize: "%B %d, %Y", mmpg_lang }}</p>
 {% endfor %}

@@ -34,10 +34,10 @@ Normal files in this example are:
 - `index.html`
 - `about.md `
 - `_data/navigation.yml`
-- `.bundle`
-- `vendor`
-- `_site`
-- `.jekyll-cache`
+- `.bundle` (this directory is generated)
+- `vendor` (this directory is generated)
+- `_site` (this directory is generated)
+- `.jekyll-cache` (this directory is generated)
 
 ### Localized pages
 
@@ -88,7 +88,7 @@ The site descriptions and more are localized in:
 
 Up to here, only default functionality was used. However, you will not get a properly functioning website. For that, code has been added to the following files:
 1. `_layouts/default.html`
-   1. `<html lang="` gets proper language code
+   1. `<html lang="` gets proper language code, e.g. `en` or `de-DE`.
    2. `{% include_cached masthead.html` caches per language
    3. `{% include footer.html` is no longer cached (caching on language does not work if switching languages has to result in the same page in another language) (caching is possible with canonical_url perhaps, but I that needs needs discussion if we want that and if it is beneficial.)
 2. `_data/locales.yml`

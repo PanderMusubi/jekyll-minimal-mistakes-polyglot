@@ -22,10 +22,20 @@ languages:
   - fr
   - it
   - nl
+  - ja
 default_lang: en
+category_archive:
+  type: liquid
+  path: /categories/
+tag_archive:
+  type: liquid
+  path: /tags/
 exclude_from_localization:
   - "assets"
   - "feed.xml"
   - "robots.txt"
   - "sitemap.xml"
-
+sass:
+  quiet_deps: true
+  silence_deprecations:
+    - import

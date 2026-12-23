@@ -1,0 +1,11 @@
+---
+layout: archive
+---
+{%- assign mmpg_lang = page.lang | default: site.active_lang | default: site.default_lang | default: site.locale | replace: "_", "-" | default: "en" -%}
+{%- assign mmpg_lang_key = mmpg_lang | replace: "-", "_" -%}
+{%- assign mmpg_locale = site.data.locales[mmpg_lang_key] | default: "en_US" -%}
+{%- assign locale = mmpg_locale | replace: "_", "-" -%}
+
+{{ content }}
+
+{% include posts-taxonomy.html locale=locale taxonomies=site.categories %}
